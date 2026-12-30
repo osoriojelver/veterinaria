@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio | LunaVet</title>
+    <link rel="stylesheet" href="../../CSS/estilos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="logo-container">
+            <i class="fa-solid fa-paw icono-logo"></i>
+            <h1>LunaVet</h1>
+        </div>
+        <div>
+            <a href="perfil.html">Mi perfil</a>
+            <a href="../login.html">Cerrar sesión</a>
+        </div>
+    </header>
+
+    <main class="page-container">
+        <h1>Hola, Ana</h1>
+        <p>¿Cómo están tus mascotas?</p>
+
+        <section class="menu-grid">
+            <a class="menu-card" href="../citas.html">
+                <h3>Agendar cita</h3>
+                <p>Programa una consulta para tu mascota.</p>
+            </a>
+            <a class="menu-card" href="../mascotas.html">
+                <h3>Mis mascotas</h3>
+                <p>Registra y consulta tus mascotas.</p>
+            </a>
+            <a class="menu-card" href="mis_citas.html">
+                <h3>Mis citas</h3>
+                <p>Revisa el estado de tus citas.</p>
+            </a>
+            <a class="menu-card" href="historial.html">
+                <h3>Historial y vacunas</h3>
+                <p>Consulta la salud de tu mascota.</p>
+            </a>
+        </section>
+
+        <section class="form-card">
+            <h2>Próxima cita</h2>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Mascota</th><th>Fecha</th><th>Hora</th><th>Estado</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Luna</td>
+                            <td>04/01/2027</td>
+                            <td>8:00 a. m.</td>
+                            <td><span class="estado estado-pendiente">Pendiente</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="form-card">
+            <h2>Próximas vacunas</h2>
+            <p>Luna: Rabia, 15/12/2027</p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 LunaVet. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>
