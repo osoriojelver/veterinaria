@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mascotas | LunaVet</title>
+    <link rel="stylesheet" href="../CSS/estilos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">   
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    
+</head>
+<body>
+
+    <header class="topbar">
+        <div class="logo-container">
+            <i class="fa-solid fa-paw icono-logo"></i>
+            <h1>LunaVet</h1>
+        </div>
+        <a href="inicio.html" style="font-size: 16px;">Volver al inicio</a>
+    </header>
+
+    <main class="page-container">
+        <h2>Mis mascotas</h2>
+        <p>Registra la información de tus compañeros.</p>
+
+        <section class="form-card">
+            <h2>Registrar mascota</h2>
+
+            <form method="POST" action="">
+                <label class="form-label">Nombre de la mascota</label>
+                <input class="form-control" type="text" name="nombre" required>
+
+                <label class="form-label">Especie</label>
+                <select class="form-control" name="especie" required>
+                    <option value="">Selecciona una especie</option>
+                    <option value="Perro">Perro</option>
+                    <option value="Gato">Gato</option>
+                    <option value="Ave">Ave</option>
+                    <option value="Otro">Otro</option>
+                </select>
+
+                <label class="form-label">Raza</label>
+                <input class="form-control" type="text" name="raza">
+
+                <label class="form-label">Fecha de nacimiento</label>
+                <input class="form-control" type="date" name="fecha_nacimiento">
+                <br>
+
+                <button class="login-button" type="submit">
+                    Registrar mascota
+                </button>
+            </form>
+        </section>
+
+        <section class="form-card">
+            <h2>Mascotas registradas</h2>
+            <p>Aquí aparecerá el listado de tus mascotas.</p>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Especie</th>
+                            <th>Raza</th>
+                            <th>Fecha de nacimiento</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- El controlador cargará las mascotas -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <!-- PIE DE PÁGINA -->
+         <footer class="footer">
+            <p>
+                © 2026 LunaVet. Todos los derechos reservados.
+            </p>
+        </footer>
+</body>
+</html>

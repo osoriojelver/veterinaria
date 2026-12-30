@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Historias clínicas | LunaVet</title>
+        <link rel="stylesheet" href="../CSS/estilos.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">   
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    </head>
+    <body>
+
+        <header class="topbar">
+            <h2>LunaVet</h2>
+            <a href="inicio.html">Volver al inicio</a>
+        </header>
+
+        <main class="page-container">
+
+            <h1>Atención médica</h1>
+            <p>Consulta la información médica y el control de vacunación.</p>
+
+            <nav class="history-tabs">
+                <button type="button" class="tab-button active"
+                        onclick="mostrarSeccion('historia', this)">
+                    Historia clínica
+                </button>
+
+                <button type="button" class="tab-button"
+                        onclick="mostrarSeccion('vacunas', this)">
+                    Vacunación
+                </button>
+            </nav>
+
+            <!-- SECCIÓN HISTORIA CLÍNICA -->
+
+            <section id="historia" class="tab-content">
+
+                <div class="form-card">
+                    <h2>Registrar historia clínica</h2>
+
+                    <form method="POST">
+
+                        <label class="form-label">Mascota</label>
+                        <select class="form-control" name="id_mascota" required>
+                            <option value="">Seleccionar mascota</option>
+                        </select>
+
+                        <label class="form-label">Fecha</label>
+                        <input class="form-control" type="date" name="fecha" required>
+
+                        <label class="form-label">Motivo de consulta</label>
+                        <input class="form-control" type="text" name="motivo"
+                            maxlength="200" required>
+
+                        <label class="form-label">Peso (kg)</label>
+                        <input class="form-control" type="number" name="peso"
+                            step="0.01" min="0.01" required>
+
+                        <label class="form-label">Temperatura (°C)</label>
+                        <input class="form-control" type="number" name="temperatura"
+                            step="0.1" min="30" max="45" required>
+
+                        <label class="form-label">Síntomas</label>
+                        <textarea class="form-control" name="sintomas" required></textarea>
+
+                        <label class="form-label">Diagnóstico</label>
+                        <textarea class="form-control" name="diagnostico" required></textarea>
+
+                        <label class="form-label">Tratamiento</label>
+                        <textarea class="form-control" name="tratamiento" required></textarea>
+
+                        <label class="form-label">Observaciones</label>
+                        <textarea class="form-control" name="observaciones"></textarea>
+                        
+                        <div class="form-actions">
+
+                            <button class="login-button" type="submit">
+                                Guardar
+                            </button>
+
+                            <button class="login-button" type="button">
+                                Cancelar
+                            </button>
+
+                        </div>
+
+                    </form>
+                </div>
+
+                <div class="form-card">
+                    <h2>Historial clínico</h2>
+                    <p>Aquí aparecerán las consultas registradas.</p>
+                </div>
+
+            </section>
+
+            <!-- SECCIÓN VACUNACIÓN -->
+
+            <section id="vacunas" class="tab-content" hidden>
+
+                <div class="form-card">
+                    <h2>Registro de vacunación</h2>
+
+                    <form method="POST">
+
+                        <label class="form-label">Mascota</label>
+                        <select class="form-control" name="id_mascota" required>
+                            <option value="">Seleccionar mascota</option>
+                        </select>
+
+                        <label class="form-label">Nombre de la vacuna</label>
+                        <input class="form-control" type="text" name="nombre"
+                            maxlength="80" required>
+
+                        <label class="form-label">Fecha de aplicación</label>
+                        <input class="form-control" type="date"
+                            name="fecha_aplicacion" required>
+
+                        <label class="form-label">Número de lote</label>
+                        <input class="form-control" type="text" name="lote"
+                            maxlength="40" required>
+
+                        <label class="form-label">Próxima dosis</label>
+                        <input class="form-control" type="date"
+                            name="proxima_dosis">
+
+                        <label class="form-label">Observaciones</label>
+                        <textarea class="form-control" name="observaciones"
+                                maxlength="300"></textarea>
+                                <br>
+
+                        <button class="login-button" type="submit">
+                            Registrar vacuna
+                        </button>
+
+                    </form>
+                </div>
+
+                <div class="form-card">
+                    <h2>Vacunas registradas</h2>
+                    <p>Aquí aparecerá el historial de vacunación.</p>
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- PIE DE PÁGINA -->
+                <footer class="footer">
+                    <p>
+                        © 2026 LunaVet. Todos los derechos reservados.
+                    </p>
+                </footer>
+
+        <script>
+        function mostrarSeccion(seccion, boton) {
+
+            document.querySelectorAll('.tab-content').forEach(function(item) {
+                item.hidden = true;
+            });
+
+            document.querySelectorAll('.tab-button').forEach(function(item) {
+                item.classList.remove('active');
+            });
+
+            document.getElementById(seccion).hidden = false;
+            boton.classList.add('active');
+        }
+        </script>
+
+    </body>
+</html>
+

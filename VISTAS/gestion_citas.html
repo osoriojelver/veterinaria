@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Gestión de citas / LunaVet </title>
+
+        <link rel="stylesheet" href="../CSS/estilos.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">   
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    </head>
+
+    <body>
+
+        <!-- BARRA SUPERIOR -->
+        <header class="topbar">
+
+           <div class="logo-container">
+                <i class="fa-solid fa-paw icono-logo"></i>
+                <h1>LunaVet</h1>
+            </div>
+
+            <nav>
+                <a href="inicio.php">Inicio</a>
+                <a href="citas_admin.php">Gestión de citas</a>
+                <a href="historia.php">Historias clínicas</a>
+                <a href="../index.php">Cerrar sesión</a>
+            </nav>
+
+        </header>
+
+
+        <main class="page-container">
+
+            <!-- ENCABEZADO -->
+            <section class="citas-admin-header">
+
+                <span class="horarios-etiqueta">ADMINISTRACIÓN</span>
+
+                <h1>Gestión de citas</h1>
+
+                <p>
+                    Consulta las reservas realizadas por los clientes
+                    y administra el estado de cada cita.
+                </p>
+
+            </section>
+
+
+            <!-- RESUMEN DE ESTADOS -->
+            <section class="resumen-citas">
+
+                <div class="resumen-card">
+
+                    <div class="estado-titulo">
+                        <span class="estado-punto pendiente"></span>
+                        <span>Pendientes</span>
+                    </div>
+
+                    <h2>0</h2>
+
+                </div>
+
+
+                <div class="resumen-card">
+
+                    <div class="estado-titulo">
+                        <span class="estado-punto confirmada"></span>
+                        <span>Confirmadas</span>
+                    </div>
+
+                    <h2>0</h2>
+
+                </div>
+
+
+                <div class="resumen-card">
+
+                    <div class="estado-titulo">
+                        <span class="estado-punto atendida"></span>
+                        <span>Atendidas</span>
+                    </div>
+
+                    <h2>0</h2>
+
+                </div>
+
+
+                <div class="resumen-card">
+
+                    <div class="estado-titulo">
+                        <span class="estado-punto cancelada"></span>
+                        <span>Canceladas</span>
+                    </div>
+
+                    <h2>0</h2>
+
+                </div>
+
+            </section>
+
+
+            <!-- LISTADO DE CITAS -->
+            <section class="form-card">
+
+                <div class="citas-admin-titulo">
+
+                    <h2>Reservas recibidas</h2>
+
+                    <p>
+                        Aquí aparecerán las citas que los clientes
+                        hayan reservado en Vet Luna.
+                    </p>
+
+                </div>
+
+
+                <!-- FILTROS -->
+                <div class="filtros-citas">
+
+                    <div class="filtro-grupo">
+
+                        <label for="filtroEstado">
+                            Filtrar por estado
+                        </label>
+
+                        <select
+                            class="form-control"
+                            id="filtroEstado"
+                            name="estado">
+
+                            <option value="">Todos los estados</option>
+                            <option value="pendiente">Pendientes</option>
+                            <option value="confirmada">Confirmadas</option>
+                            <option value="atendida">Atendidas</option>
+                            <option value="cancelada">Canceladas</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="filtro-grupo">
+
+                        <label for="filtroFecha">
+                            Filtrar por fecha
+                        </label>
+
+                        <input
+                            class="form-control"
+                            type="date"
+                            id="filtroFecha"
+                            name="fecha">
+
+                    </div>
+
+                </div>
+
+
+                <!-- TABLA DE CITAS -->
+                <div class="table-responsive">
+
+                    <table class="data-table th">
+
+                        <thead>
+
+                            <tr>
+                                <th>Mascota</th>
+                                <th>Propietario</th>
+                                <th>Veterinario</th>
+                                <th>Fecha</th>
+                                <th>Hora</th>
+                                <th>Motivo</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            <!-- MENSAJE CUANDO NO EXISTEN RESERVAS -->
+
+                            <tr>
+
+                                <td colspan="8" class="empty-table">
+
+                                    <span>📅</span>
+
+                                    <strong>No hay citas registradas</strong>
+
+                                    <p>
+                                        Las nuevas reservas de los clientes
+                                        aparecerán aquí.
+                                    </p>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- PIE DE PÁGINA -->
+        <footer class="footer">
+            <p>
+                © 2026 LunaVet. Todos los derechos reservados.
+            </p>
+        </footer>
+
+    </body>
+
+</html>

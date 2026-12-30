@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Gestión de horarios | LunaVet</title>
+
+        <link rel="stylesheet" href="../CSS/estilos.css">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">   
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    </head>
+    <body>
+
+        <div class="horarios-page">
+
+            <!-- ENCABEZADO -->
+            <header class="horarios-header">
+                <div>
+                    <span class="horarios-etiqueta">ADMINISTRACIÓN</span>
+                    <h1>Gestión de horarios</h1>
+                    <p>Organiza las agendas y disponibilidad de los veterinarios.</p>
+                </div>
+
+                <div class="header-icon">
+                    <span>📅</span>
+                </div>
+            </header>
+
+            <!-- FORMULARIO -->
+            <section class="agenda-card">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="step-label">CONFIGURACIÓN DE DISPONIBILIDAD</span>
+                        <h2 id="tituloFormulario">Crear nueva agenda</h2>
+                        <p>Completa la información para generar los horarios de atención.</p>
+                    </div>
+                    
+                </div>
+
+                <form id="formAgenda">
+
+                    <input type="hidden" name="id_agenda" id="id_agenda">
+
+                    <!-- VETERINARIO -->
+                    <div class="form-section">
+                        <h3><span>01</span> Información del veterinario</h3>
+
+                        <div class="form-group">
+                            <label for="id_veterinario">Seleccionar veterinario</label>
+
+                            <select name="id_veterinario" id="id_veterinario" required>
+                                <option value="">Selecciona un veterinario</option>
+                                <!-- Aquí PHP cargará los usuarios cuyo rol sea veterinario -->
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- FECHAS -->
+                    <div class="form-section">
+                        <h3><span>02</span> Vigencia de la agenda</h3>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="fecha_inicio">Fecha de inicio</label>
+                                <input type="date" name="fecha_inicio"
+                                    id="fecha_inicio" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="fecha_fin">Fecha de finalización</label>
+                                <input type="date" name="fecha_fin"
+                                    id="fecha_fin" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- DÍAS -->
+                    <div class="form-section">
+                        <h3><span>03</span> Días de atención</h3>
+
+                        <p class="form-description">
+                            Selecciona los días de la semana en los que atenderá el veterinario.
+                        </p>
+
+                        <div class="days-grid">
+
+                            <label class="day-option">
+                                <input type="checkbox" name="dias[]" value="lunes">
+                                <span>Lunes</span>
+                            </label>
+
+                            <label class="day-option">
+                                <input type="checkbox" name="dias[]" value="martes">
+                                <span>Martes</span>
+                            </label>
+
+                            <label class="day-option">
+                                <input type="checkbox" name="dias[]" value="miercoles">
+                                <span>Miércoles</span>
+                            </label>
+
+                            <label class="day-option">
+                                <input type="checkbox" name="dias[]" value="jueves">
+                                <span>Jueves</span>
+                            </label>
+
+                            <label class="day-option">
+                                <input type="checkbox" name="dias[]" value="viernes">
+                                <span>Viernes</span>
+                            </label>
+
+                            <label class="day-option">
+                                <input type="checkbox" name="dias[]" value="sabado">
+                                <span>Sábado</span>
+                            </label>
+
+                            <label class="day-option">
+                                <input type="checkbox" name="dias[]" value="domingo">
+                                <span>Domingo</span>
+                            </label>
+
+                        </div>
+                    </div>
+
+                    <!-- JORNADA -->
+                    <div class="form-section">
+                        <h3><span>04</span> Jornada de atención</h3>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="hora_inicio">Hora de inicio</label>
+                                <input type="time" name="hora_inicio"
+                                    id="hora_inicio" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="hora_fin">Hora de finalización</label>
+                                <input type="time" name="hora_fin"
+                                    id="hora_fin" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="duracion">Duración de cada consulta</label>
+
+                                <select name="duracion" id="duracion" required>
+                                    <option value="">Selecciona la duración</option>
+                                    <option value="15">15 minutos</option>
+                                    <option value="20">20 minutos</option>
+                                    <option value="30">30 minutos</option>
+                                    <option value="45">45 minutos</option>
+                                    <option value="60">60 minutos</option>
+                                </select>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- VISTA PREVIA -->
+                    <div class="preview-section">
+                        <div class="preview-heading">
+                            <div>
+                                <h3>Vista previa de disponibilidad</h3>
+                                <p>Los espacios se generarán según la configuración de la agenda.</p>
+                            </div>
+                            <span class="preview-icon">⏱️</span>
+                        </div>
+
+                        <div class="preview-empty">
+                            <span>🕒</span>
+                            <p>Completa los datos para configurar la disponibilidad.</p>
+                        </div>
+                    </div>
+
+                    <!-- BOTONES -->
+                    <div class="form-actions">
+
+                        <button type="reset" class="btn-secondary">
+                        Nuevo horario
+                        </button>
+
+                        <button type="button" class="btn-primary">
+                            Guardar agenda
+                        </button>
+
+                        <button type="button" class="btn-primary">
+                        Cancelar
+                        </button>
+
+                    </div>
+
+                </form>
+            </section>
+
+            <!-- AGENDAS REGISTRADAS -->
+            <section class="agendas-card">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="step-label">CONTROL DE DISPONIBILIDAD</span>
+                        <h2>Agendas registradas</h2>
+                        <p>Consulta y administra las agendas de los veterinarios.</p>
+                    </div>
+
+                    <span class="section-icon">📋</span>
+                </div>
+
+                <div class="data-table th">
+                    <table class="agendas-table">
+
+                        <thead>
+                            <tr>
+                                <th>Veterinario</th>
+                                <th>Fecha de inicio</th>
+                                <th>Fecha de finalización</th>
+                                <th>Días</th>
+                                <th>Jornada</th>
+                                <th>Duración</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <!-- PHP cargará aquí las agendas existentes -->
+
+                            <tr>
+                                <td colspan="7" class="empty-table">
+                                    <span>📅</span>
+                                    <strong>Aún no hay agendas registradas</strong>
+                                    <p>Cuando crees una agenda, aparecerá aquí.</p>
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </section>
+
+        </div>
+
+            <!-- PIE DE PÁGINA -->
+                    <footer class="footer">
+                        <p>
+                            © 2026 LunaVet. Todos los derechos reservados.
+                        </p>
+                    </footer>
+
+    </body>
+</html>
